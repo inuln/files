@@ -15,7 +15,7 @@ button,input,select{font:inherit}button{cursor:pointer;border:1px solid transpar
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 2px 12px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.3px}.section-head p{color:var(--muted);font-size:12px;margin:3px 0 0}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}.toolbar input{flex:1;min-width:190px;margin:0}.toolbar select{width:auto;min-width:140px;margin:0}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button{background:#18232d;border:1px solid #2a3a46;color:#b9c8d2;padding:9px 13px;font-size:12px}.tabs button.active{background:#38245b;color:#e2d5ff;border-color:#7952b3}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px}.file{position:relative;border:1px solid #293845;background:linear-gradient(155deg,#17222c,#111923);border-radius:18px;padding:16px;min-width:0;transition:border-color .2s,transform .2s,box-shadow .2s}.file:hover{border-color:#8b5cf6;transform:translateY(-3px);box-shadow:0 12px 30px #0004}.file-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.file .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:#1b3335}.file[data-kind="video"] .ico{background:#25354b}.file[data-kind="pdf"] .ico{background:#3a2c27}.type-tag{font-size:10px;font-weight:800;letter-spacing:1px;color:#d6c2ff;background:#302044;padding:5px 8px;border-radius:99px}.file[data-kind="video"] .type-tag{color:#d7c8ff;background:#2c2146}.file[data-kind="pdf"] .type-tag{color:#e0b7ff;background:#38213f}.file h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:13px 0 4px;font-weight:700}.file small{color:var(--muted);font-size:11px}.file .actions{display:flex;gap:8px;margin-top:15px}.file .actions button{flex:1;padding:9px 8px;font-size:12px}.file .actions button:first-child{background:#8b5cf6;color:#ffffff}.file .actions button.secondary{background:#202c38;color:#d4e0e7;border-color:#33424d}
 .viewer{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.viewer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.viewer h3{margin:0;font-size:16px}.media{width:100%;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#05070b}.pdf{width:100%;height:72vh;border:1px solid var(--line);border-radius:14px;background:white}.empty{text-align:center;padding:42px 20px;color:var(--muted);border:1px dashed #354653;border-radius:16px;grid-column:1/-1}.notice{font-size:12px;color:var(--muted);margin-top:15px}.hidden{display:none!important}.footer{color:#657582;text-align:center;font-size:11px;margin-top:25px;letter-spacing:.4px}
-@media(max-width:700px){.wrap{padding:17px 13px 42px}.top{margin-bottom:18px}.hero{min-height:230px;padding:25px 22px}.hero:after{right:-10%;top:60%;font-size:150px}.hero-note{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}.stat{padding:11px 9px;gap:8px}.stat-icon{width:34px;height:34px;font-size:16px}.stat strong{font-size:17px}.stat small{font-size:9px}.panel{padding:16px}.gate{margin:35px auto;padding:28px 20px}.toolbar select{flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.file{padding:12px}.file .ico{width:40px;height:40px;font-size:20px}.file h3{font-size:12px}.file .actions{gap:5px}.file .actions button{font-size:11px;padding:8px 5px}}
+@media(max-width:700px){.wrap{padding:17px 13px 42px}.top{margin-bottom:18px}.hero{min-height:230px;padding:25px 22px}.hero:after{right:-10%;top:60%;font-size:150px}.hero-note{display:none}.stats{gap:8px}.stat{padding:11px 9px;gap:8px}.stat-icon{width:34px;height:34px;font-size:16px}.stat strong{font-size:17px}.stat small{font-size:9px}.panel{padding:16px}.gate{margin:35px auto;padding:28px 20px}.toolbar select{flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.file{padding:12px}.file .ico{width:40px;height:40px;font-size:20px}.file h3{font-size:12px}.file .actions{gap:5px}.file .actions button{font-size:11px;padding:8px 5px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat{padding:10px}}
 
 /* Premium dark-violet landing page */
@@ -66,13 +66,6 @@ input:focus,select:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa22}
 @media(max-width:820px){.landing{grid-template-columns:1fr;gap:32px;padding:35px 28px 75px;min-height:auto}.landing-copy{max-width:100%}.landing-copy h2{font-size:clamp(43px,10vw,66px)}.landing-foot{margin-top:27px}.gate{max-width:460px}.landing-bottom{bottom:19px}}
 @media(max-width:520px){.landing{padding:29px 19px 73px;border-radius:23px;gap:26px}.landing-copy h2{letter-spacing:-2.5px}.landing-lede{font-size:14px}.landing-points{gap:7px}.landing-points span{font-size:10px;padding:8px 10px}.gate{padding:27px 20px}.landing-bottom{left:19px;right:19px}.landing-bottom span:nth-child(2){display:none}}
 
-
-.image-thumb{display:block;width:calc(100% + 32px);height:145px;object-fit:cover;margin:-16px -16px 14px;border-radius:17px 17px 0 0;background:#211532;border-bottom:1px solid #493365}
-.image-thumb.thumb-error{object-fit:contain;padding:24px;color:#b8a5d5}
-.file[data-kind="image"] .ico{background:#302044}
-.file[data-kind="image"] .type-tag{color:#e4d5ff;background:#38245b}
-.image-preview{display:block;max-width:100%;max-height:75vh;width:auto;height:auto;margin:0 auto;border-radius:14px;border:1px solid #493365;background:#100c18;object-fit:contain}
-@media(max-width:700px){.image-thumb{width:calc(100% + 24px);height:112px;margin:-12px -12px 12px}}
 </style>
 </head>
 <body>
@@ -114,18 +107,17 @@ input:focus,select:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa22}
       <div class="hero-actions"><button onclick="document.getElementById('search').focus()">Explore library&nbsp; ↓</button><button class="secondary" id="heroRefresh">↻&nbsp; Sync files</button></div>
       <div class="hero-note">CURATED FOR YOU&nbsp; · &nbsp;MEDIA VAULT</div>
     </section>
-    <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div class="stats">
       <div class="stat"><div class="stat-icon">♫</div><div><strong id="audioCount">0</strong><small>Audio files</small></div></div>
       <div class="stat"><div class="stat-icon" style="background:#2c2146">▷</div><div><strong id="videoCount">0</strong><small>Videos</small></div></div>
       <div class="stat"><div class="stat-icon" style="background:#38213f">▤</div><div><strong id="pdfCount">0</strong><small>Documents</small></div></div>
-      <div class="stat"><div class="stat-icon" style="background:#302044">▧</div><div><strong id="imageCount">0</strong><small>Images</small></div></div>
     </div>
     <div class="panel">
       <div class="section-head"><div><h2>Your library</h2><p>Browse and manage your saved media</p></div><span class="pill" id="totalCount">0 ITEMS</span></div>
       <div class="toolbar">
         <input id="search" placeholder="⌕  Search by file name…">
         <div class="tabs" id="tabs">
-          <button class="active" data-kind="all">All files</button><button data-kind="audio">♫ Audio</button><button data-kind="video">▷ Video</button><button data-kind="pdf">▤ Documents</button><button data-kind="image">▧ Images</button>
+          <button class="active" data-kind="all">All files</button><button data-kind="audio">♫ Audio</button><button data-kind="video">▷ Video</button><button data-kind="pdf">▤ Documents</button>
         </div>
         <select id="sort" aria-label="Sort files"><option value="name">Name A–Z</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
         <button class="secondary" id="refresh">↻</button>
@@ -145,14 +137,8 @@ input:focus,select:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa22}
 <script>
 let config = null, allFiles = [], currentKind = "all";
 const $ = id => document.getElementById(id);
-const mime = {audio:["audio/"],video:["video/"],pdf:["application/pdf"],image:["image/"]};
-function kindOf(f){
-  if(f.mimeType==="application/pdf")return "pdf";
-  if(f.mimeType.startsWith("audio/"))return "audio";
-  if(f.mimeType.startsWith("video/"))return "video";
-  if(f.mimeType.startsWith("image/"))return "image";
-  return null;
-}
+const mime = {audio:["audio/"],video:["video/"],pdf:["application/pdf"]};
+function kindOf(f){if(f.mimeType==="application/pdf")return "pdf";if(f.mimeType.startsWith("audio/"))return "audio";if(f.mimeType.startsWith("video/"))return "video";return null}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadConfig(){
   const r=await fetch("./config.json",{cache:"no-store"});
@@ -178,7 +164,7 @@ async function loadFiles(){
   }
   try{
     const q=encodeURIComponent("'" + config.googleDriveFolderId + "' in parents and trashed=false");
-    const fields=encodeURIComponent("files(id,name,mimeType,size,modifiedTime,thumbnailLink)");
+    const fields=encodeURIComponent("files(id,name,mimeType,size,modifiedTime)");
     const url=`https://www.googleapis.com/drive/v3/files?q=${q}&pageSize=100&orderBy=name&fields=${fields}&key=${encodeURIComponent(config.googleDriveApiKey)}`;
     const res=await fetch(url);const data=await res.json();
     if(!res.ok)throw new Error(data.error?.message||"Google Drive API request failed.");
@@ -196,17 +182,15 @@ function renderFiles(){
   $("audioCount").textContent=allFiles.filter(f=>f.kind==="audio").length;
   $("videoCount").textContent=allFiles.filter(f=>f.kind==="video").length;
   $("pdfCount").textContent=allFiles.filter(f=>f.kind==="pdf").length;
-  $("imageCount").textContent=allFiles.filter(f=>f.kind==="image").length;
   $("totalCount").textContent=`${allFiles.length} ITEMS`;
   if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.innerHTML="<div style='font-size:28px;margin-bottom:8px'>⌕</div><strong>Nothing here yet</strong><br><small>Try a different category or search term.</small>";$("files").appendChild(empty);return}
   for(const f of filtered){
-    const icon=f.kind==="audio"?"♫":f.kind==="video"?"▷":f.kind==="image"?"▧":"▤";
+    const icon=f.kind==="audio"?"♫":f.kind==="video"?"▷":"▤";
     const label=f.kind==="pdf"?"DOCUMENT":f.kind.toUpperCase();
     const date=f.modifiedTime?new Date(f.modifiedTime).toLocaleDateString():"Drive file";
     const size=f.size?`${(Number(f.size)/1048576).toFixed(1)} MB`:"Size unavailable";
     const card=document.createElement("article");card.className="file";card.dataset.kind=f.kind;
-    const thumb=f.kind==="image"?`<img class="image-thumb" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w600" alt="${escapeHtml(f.name)}" loading="lazy" onerror="this.classList.add('thumb-error');this.alt='Preview unavailable'">`:"";
-    card.innerHTML=`${thumb}<div class="file-top"><div class="ico">${icon}</div><span class="type-tag">${label}</span></div><h3 title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</h3><small>${size} &nbsp;·&nbsp; ${date}</small><div class="actions"><button data-preview="${f.id}">Open</button><button class="secondary" data-download="${f.id}">Download</button></div>`;
+    card.innerHTML=`<div class="file-top"><div class="ico">${icon}</div><span class="type-tag">${label}</span></div><h3 title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</h3><small>${size} &nbsp;·&nbsp; ${date}</small><div class="actions"><button data-preview="${f.id}">Open</button><button class="secondary" data-download="${f.id}">Download</button></div>`;
     $("files").appendChild(card);
   }
   $("files").querySelectorAll("[data-preview]").forEach(b=>b.onclick=()=>preview(b.dataset.preview));
@@ -219,7 +203,6 @@ function preview(id){
   let el;
   if(f.kind==="audio"){el=document.createElement("audio");el.controls=true;el.src=base;el.className="media"}
   else if(f.kind==="video"){el=document.createElement("video");el.controls=true;el.src=base;el.className="media"}
-  else if(f.kind==="image"){el=document.createElement("img");el.src=`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1600`;el.alt=f.name;el.className="image-preview"}
   else{el=document.createElement("iframe");el.src=`https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;el.className="pdf";el.title=f.name}
   $("viewerBody").appendChild(el);$("viewer").classList.remove("hidden");$("viewer").scrollIntoView({behavior:"smooth",block:"start"});
 }
