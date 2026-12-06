@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEDIA VAULT</title>
+<style>
+:root{color-scheme:dark;--bg:#090b13;--panel:#121725;--line:#252e42;--muted:#9aa6bd;--accent:#8b7cff;--cyan:#49d6d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#24204b 0,transparent 38%),radial-gradient(ellipse at 100% 15%,#10333c 0,transparent 30%),var(--bg);color:#f4f6ff;font:15px/1.5 system-ui,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(120deg,var(--accent),#5b9cff);color:white;font-weight:700}
+button.secondary{background:#222b3d;border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#8b7cff,#43d5d0);display:grid;place-items:center;font-size:22px}.brand h1{font-size:19px;margin:0;letter-spacing:1.5px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.pill{border:1px solid var(--line);background:#111827;color:#b8c4da;border-radius:99px;padding:7px 12px;font-size:12px}
+.hero{padding:26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#171d31dd,#101725ee);box-shadow:0 20px 70px #0005;margin-bottom:22px}.hero h2{font-size:clamp(25px,5vw,40px);line-height:1.1;margin:0 0 10px}.hero p{color:var(--muted);margin:0}
+.panel{background:#111827e8;border:1px solid var(--line);border-radius:20px;padding:22px}.gate{max-width:460px;margin:50px auto;text-align:center}.gate h2{margin:8px 0}.gate p{color:var(--muted)}input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#090f1b;color:white;outline:none;margin:10px 0}input:focus{border-color:var(--accent)}.error{color:#ff8d9c;min-height:22px;font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}.toolbar input{flex:1;min-width:190px;margin:0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#1b2435;border:1px solid var(--line);color:#cbd5e8}.tabs button.active{background:#5547a7;color:white;border-color:#8172ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.file{border:1px solid var(--line);background:linear-gradient(160deg,#172033,#101522);border-radius:17px;padding:16px;min-width:0}.file .ico{font-size:28px}.file h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:9px 0 3px}.file small{color:var(--muted)}.file .actions{display:flex;gap:8px;margin-top:14px}.file .actions button{flex:1;padding:9px 8px;font-size:12px}
+.viewer{margin-top:20px}.viewer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.viewer h3{margin:0;font-size:16px}.media{width:100%;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#05070b}.pdf{width:100%;height:72vh;border:1px solid var(--line);border-radius:14px;background:white}
+.empty{text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}.notice{font-size:12px;color:var(--muted);margin-top:20px}.hidden{display:none!important}
+@media(max-width:600px){.wrap{padding:18px 13px 40px}.top{align-items:flex-start}.hero{padding:20px}.panel{padding:17px}.gate{margin:28px auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">◈</div><div><h1 id="appName">MEDIA VAULT</h1><p>Your personal media library</p></div></div>
+    <span class="pill" id="status">LOCKED</span>
+  </header>
+
+  <section id="gate" class="panel gate">
+    <div class="logo" style="margin:auto">🔐</div>
+    <h2>Welcome back</h2>
+    <p>Enter the viewing password to open the media library.</p>
+    <input id="viewPass" type="password" placeholder="Viewing password" autocomplete="current-password">
+    <button id="unlockBtn" style="width:100%">Unlock library</button>
+    <div id="gateError" class="error"></div>
+  </section>
+
+  <main id="library" class="hidden">
+    <section class="hero"><h2>Your media.<br><span style="color:var(--cyan)">One beautiful vault.</span></h2><p>Browse audio, videos and documents from your Google Drive folder.</p></section>
+    <div class="panel">
+      <div class="toolbar">
+        <input id="search" placeholder="Search your files…">
+        <div class="tabs" id="tabs">
+          <button class="active" data-kind="all">All</button><button data-kind="audio">Audio</button><button data-kind="video">Video</button><button data-kind="pdf">PDF</button>
+        </div>
+        <button class="secondary" id="refresh">Refresh</button>
+        <button class="secondary" id="lock">Lock</button>
+      </div>
+      <div id="message" class="notice">Loading files from Google Drive…</div>
+      <div id="files" class="grid"></div>
+      <div id="viewer" class="viewer hidden">
+        <div class="viewer-head"><h3 id="viewerTitle">Preview</h3><button class="secondary" id="closeViewer">Close</button></div>
+        <div id="viewerBody"></div>
+      </div>
+    </div>
+    <p class="notice">Tip: Put your audio, video and PDF files in the configured Drive folder. The folder and files must be publicly readable for this simple API-key version.</p>
+  </main>
+</div>
+<script>
+let config = null, allFiles = [], currentKind = "all";
+const $ = id => document.getElementById(id);
+const mime = {audio:["audio/"],video:["video/"],pdf:["application/pdf"]};
+function kindOf(f){if(f.mimeType==="application/pdf")return "pdf";if(f.mimeType.startsWith("audio/"))return "audio";if(f.mimeType.startsWith("video/"))return "video";return null}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadConfig(){
+  const r=await fetch("./config.json",{cache:"no-store"});
+  if(!r.ok)throw new Error("Could not load config.json. Keep it beside index.html.");
+  config=await r.json(); $("appName").textContent=config.appName||"MEDIA VAULT";
+}
+function unlock(){
+  if($("viewPass").value===config.viewPassword){
+    $("gate").classList.add("hidden");$("library").classList.remove("hidden");$("status").textContent="UNLOCKED";$("gateError").textContent="";loadFiles();
+  }else $("gateError").textContent="Wrong password. Try again.";
+}
+async function loadFiles(){
+  $("message").textContent="Loading files from Google Drive…";
+  $("files").innerHTML="";
+  if(!config.googleDriveApiKey||config.googleDriveApiKey.includes("PASTE_")||!config.googleDriveFolderId||config.googleDriveFolderId.includes("PASTE_")){
+    $("message").textContent="Add your Google Drive API key and folder ID in config.json, then refresh.";return;
+  }
+  try{
+    const q=encodeURIComponent("'" + config.googleDriveFolderId + "' in parents and trashed=false");
+    const fields=encodeURIComponent("files(id,name,mimeType,size,modifiedTime)");
+    const url=`https://www.googleapis.com/drive/v3/files?q=${q}&pageSize=100&orderBy=name&fields=${fields}&key=${encodeURIComponent(config.googleDriveApiKey)}`;
+    const res=await fetch(url);const data=await res.json();
+    if(!res.ok)throw new Error(data.error?.message||"Google Drive API request failed.");
+    allFiles=(data.files||[]).map(f=>({...f,kind:kindOf(f)})).filter(f=>f.kind);
+    renderFiles();
+  }catch(e){$("message").textContent="Could not load Drive files: "+e.message}
+}
+function renderFiles(){
+  const term=$("search").value.toLowerCase();
+  const filtered=allFiles.filter(f=>(currentKind==="all"||f.kind===currentKind)&&f.name.toLowerCase().includes(term));
+  $("files").innerHTML="";
+  $("message").textContent=filtered.length?`${filtered.length} file(s) found`:"No matching files found.";
+  for(const f of filtered){
+    const icon=f.kind==="audio"?"🎵":f.kind==="video"?"🎬":"📄";
+    const card=document.createElement("article");card.className="file";
+    card.innerHTML=`<div class="ico">${icon}</div><h3 title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</h3><small>${f.kind.toUpperCase()}${f.size?" · "+(Number(f.size)/1048576).toFixed(1)+" MB":""}</small><div class="actions"><button data-preview="${f.id}">View</button><button class="secondary" data-download="${f.id}">Download</button></div>`;
+    $("files").appendChild(card);
+  }
+  $("files").querySelectorAll("[data-preview]").forEach(b=>b.onclick=()=>preview(b.dataset.preview));
+  $("files").querySelectorAll("[data-download]").forEach(b=>b.onclick=()=>downloadFile(b.dataset.download));
+}
+function preview(id){
+  const f=allFiles.find(x=>x.id===id);if(!f)return;
+  const base=`https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
+  $("viewerTitle").textContent=f.name;$("viewerBody").innerHTML="";
+  let el;
+  if(f.kind==="audio"){el=document.createElement("audio");el.controls=true;el.src=base;el.className="media"}
+  else if(f.kind==="video"){el=document.createElement("video");el.controls=true;el.src=base;el.className="media"}
+  else{el=document.createElement("iframe");el.src=`https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;el.className="pdf";el.title=f.name}
+  $("viewerBody").appendChild(el);$("viewer").classList.remove("hidden");$("viewer").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function downloadFile(id){
+  const pass=prompt("Enter the download password:");
+  if(pass===null)return;
+  if(pass!==config.downloadPassword){alert("Incorrect download password.");return}
+  const url=`https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
+  window.open(url,"_blank","noopener");
+}
+$("unlockBtn").onclick=unlock;$("viewPass").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+$("refresh").onclick=loadFiles;$("search").oninput=renderFiles;
+$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{currentKind=b.dataset.kind;$("tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));renderFiles()});
+$("lock").onclick=()=>{$("library").classList.add("hidden");$("gate").classList.remove("hidden");$("viewPass").value="";$("status").textContent="LOCKED";$("viewer").classList.add("hidden")};
+$("closeViewer").onclick=()=>$("viewer").classList.add("hidden");
+loadConfig().then(()=>{}).catch(e=>{$("gateError").textContent=e.message});
+</script>
+</body>
+</html>
